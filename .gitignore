@@ -1,0 +1,50 @@
+# Never commit local environment values or secrets.
+.env
+.env.*
+!.env.example
+# Supabase temporary files
+supabase/.temp/
+
+# Environment files
+.env
+.env.*
+!.env.example
+*.env
+
+# Dependencies
+node_modules/
+
+# Build files
+dist/
+build/
+
+# Local Supabase state
+supabase/.branches/
+
+# Postman local files (review before committing)
+# Local Supabase state
+supabase/.branches/
+supabase/.temp/
+
+# Postman
+.postman/
+postman/
+
+# Local-only integration tests
+supabase/tests/local-only/
+
+# Environment files
+.env
+.env.*
+!.env.example
+*.env
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Local SQL snippets
+supabase/snippets/

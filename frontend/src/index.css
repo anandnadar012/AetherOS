@@ -1,0 +1,6 @@
+
+:root { font-family: 'DM Sans', sans-serif; color: #e7e6f0; background: #090a0e; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; --muted: #858592; --line: rgba(255,255,255,.075); --panel: #111218; --purple: #9b83f7; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 360px; min-height: 100vh; }
+button { font: inherit; color: inherit; }
+button:focus-visible, a:focus-visible { outline: 2px solid #a28cff; outline-offset: 3px; }
