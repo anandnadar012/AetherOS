@@ -16,15 +16,15 @@ jobs:
     steps:
       - name: Check Supabase database activity
         env:
-          SUPABASE_URL: ${{ https://pklxzcunmhefsdvwcfvr.supabase.co }}
-          SUPABASE_SECRET_KEY: ${{ sb_secret_LZl_lFWHCsP3OY87iG7Rbw_xNav4WxB }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
 
         run: |
           curl --fail --silent --show-error \
-            --get "$SUPABASE_URL/rest/v1/profiles" \
+            --get "${SUPABASE_URL}/rest/v1/profiles" \
             --data-urlencode "select=id" \
             --data-urlencode "limit=1" \
-            -H "apikey: $SUPABASE_SECRET_KEY" \
+            -H "apikey: ${SUPABASE_SECRET_KEY}" \
             --output /dev/null
 
           echo "Supabase database query successful!"
