@@ -19,12 +19,23 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
 
+
         run: |
-          curl --fail --silent --show-error \
+          status=$(curl --silent --show-error \
             --get "${SUPABASE_URL}/rest/v1/profiles" \
             --data-urlencode "select=id" \
             --data-urlencode "limit=1" \
             -H "apikey: ${SUPABASE_SECRET_KEY}" \
-            --output /dev/null
+            --output response.txt \
+            --write-out "%{http_code}")
+
+          echo "HTTP Status: $status"
+          echo "Supabase response:"
+          cat response.txt
+          echo
+
+          if [ "$status" -ge 400 ]; then
+            exit 1
+          fi
 
           echo "Supabase database query successful!"
